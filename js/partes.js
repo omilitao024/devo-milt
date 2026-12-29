@@ -8,7 +8,7 @@ export const PASSOS = [
   { id: 'orar', nome: 'Orar', forma: 'orar', campo: 'orou' },
 ];
 
-/** As três barras do logo do milt Finance, aqui como os três passos do dia. */
+/** Os três passos do dia, em três arcos: a mesma curva do "m" da marca. */
 export function barras(registro, atual) {
   const proximo = PASSOS.find(p => !registro?.[p.campo])?.id;
   return html`<div class="barras">${PASSOS.map(p => {

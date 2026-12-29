@@ -5,9 +5,9 @@ const CACHE = 'devo-milt';
 const LIVROS = ('GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN '
   + 'HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM '
   + 'HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV').split(' ');
-const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'manifest.webmanifest', 'fontes/outfit.woff2', 'fontes/saira.woff2', 'fontes/literata.woff2',
-  ...['simbolo.svg', 'icone-180.png', 'icone-192.png', 'casa.svg', 'livro.svg', 'planos.svg', 'diario.svg', 'engrenagem.svg',
-    'refletir.svg', 'orar.svg', 'certo.svg'].map(f => `marca/${f}`),
+const ARQUIVOS = ['./', 'index.html', 'estilo.css', 'manifest.webmanifest', 'fontes/onest.woff2', 'fontes/literata.woff2',
+  ...['simbolo.svg', 'pagina.svg', 'icone-180.png', 'icone-192.png', 'hoje.svg', 'livro.svg', 'planos.svg', 'diario.svg', 'ajustes.svg',
+    'hoje-cheio.svg', 'livro-cheio.svg', 'planos-cheio.svg', 'diario-cheio.svg', 'ajustes-cheio.svg', 'refletir.svg', 'orar.svg', 'certo.svg'].map(f => `marca/${f}`),
   ...['app', 'tema', 'html', 'datas', 'livros', 'biblia', 'devocionais', 'planos', 'modelo', 'guarda', 'partes',
     'telas/entrada', 'telas/hoje', 'telas/devocional', 'telas/biblia', 'telas/planos', 'telas/diario', 'telas/ajustes']
     .map(f => `js/${f}.js`),

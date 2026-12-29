@@ -21,7 +21,7 @@ function semana(dados, dia) {
     : seguidos === 1 ? 'Você leu ontem' : jaLeu ? 'Hoje é um bom dia para voltar' : 'Sua primeira semana';
   const texto = leuHoje ? 'A leitura de hoje está feita.' : seguidos ? 'Leia hoje para continuar.'
     : jaLeu ? 'O plano ficou parado no mesmo lugar, esperando você.' : 'Cada dia de leitura acende um quadradinho.';
-  return html`<section><h2>${titulo}</h2>
+  return html`<section class="cartao"><h2>${titulo}</h2>
     <ol class="semana">${Array.from({ length: 7 }, (_, i) => somarDias(dia, i - 6)).map(d => html`
       <li class="${dados.geral.dias[d] ? 'feito' : ''} ${d === dia ? 'hoje' : ''}"><i></i>
         <span aria-hidden="true">${diaSemana(d).slice(0, 3)}</span>
@@ -46,16 +46,16 @@ export default {
       <div class="dia"><div><h1>${junto(d.titulo)}</h1>
           <p>${d.autoral && html`${d.leitura}<br>`}leitura de ${minutos(d.ler)} min</p></div>${barras(r)}</div>
       <button class="principal" data-acao="passo" data-passo="${proximo?.id ?? 'ler'}">${!proximo ? 'Rever o devocional de hoje'
-        : proximo.id === 'ler' ? 'Começar a leitura' : proximo.id === 'refletir' ? 'Continuar para a reflexão' : 'Continuar para a oração'}</button>
-      <div class="caminho">${caminho(dados, p.id, n)}
-        <p class="nota">Dia ${n + 1} de ${p.dias} do plano ${p.nome}.</p></div></section>
+        : proximo.id === 'ler' ? 'Começar a leitura' : proximo.id === 'refletir' ? 'Continuar para a reflexão' : 'Continuar para a oração'}</button></section>
 
-    ${d.verso && html`<section><h2>Para guardar hoje</h2>
+    ${d.verso && html`<section class="cartao guardar"><h2>Para guardar hoje</h2>
       <p class="palavra">${await textoDe(d.verso, geral.simples)}</p>
       <div class="lado"><span>${mostrarRef(d.verso)}</span>
         <button data-acao="guardar" data-ref="${d.verso}">Copiar</button></div></section>`}
 
     ${semana(dados, dia)}
+    <section class="cartao">${caminho(dados, p.id, n)}
+      <p class="nota">Dia ${n + 1} de ${p.dias} do plano ${p.nome}.</p></section>
     ${!proximo && temMais && html`<button data-acao="adiantar">Ler também o próximo dia</button>`}
     ${!geral.lembrete && html`<section class="chamada"><h2>Escolha um horário fixo</h2>
       <p>Ler sempre no mesmo momento é o que mais ajuda o hábito a pegar. Coloque um lembrete diário no seu calendário.</p>

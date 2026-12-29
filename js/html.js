@@ -16,7 +16,7 @@ function inserir(v) {
 export const html = (partes, ...valores) =>
   new Pronto(partes.reduce((saida, parte, i) => saida + inserir(valores[i - 1]) + parte));
 
-/** Ícones da identidade visual da milt (pasta marca/). */
+/** Ícones da pasta marca/. A cor vem do texto em volta. */
 export const icone = nome => html`<i class="icone" style="--forma:url(marca/${nome}.svg)" aria-hidden="true"></i>`;
 
 /** Impede que '1-2' quebre no fim da linha. */

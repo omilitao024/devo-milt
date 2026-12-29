@@ -30,33 +30,33 @@ const arquivoCalendario = hora => {
 export default {
   desenhar({ dados: { geral } }) {
     const hora = geral.lembrete ?? '07:00', tema = window.tema.ler();
-    return html`<section><h1>Ajustes</h1>
-      <h2>Lembrete diário</h2>
+    return html`<h1>Ajustes</h1>
+    <section class="cartao"><h2>Lembrete diário</h2>
       <p>O aviso vem do calendário do seu celular, todo dia na hora que você escolher.</p>
       <label>Horário<input type="time" id="hora" value="${hora}" data-muda="hora" required></label>
       <div class="botoes"><a class="principal" href="${linkGoogle(hora)}" target="_blank" rel="noopener" data-acao="lembrou">Adicionar ao Google Agenda</a>
         <button data-acao="calendario">Usar outro calendário (iPhone, Outlook)</button></div>
       <p class="nota">Se mudar o horário, apague o lembrete antigo no calendário.</p></section>
 
-    <section><h2>Leitura</h2>
+    <section class="cartao"><h2>Leitura</h2>
       <label>Tamanho da letra<input type="range" id="letra" min="16" max="28" step="1" value="${geral.letra}" data-digita="letra" data-muda="gravarLetra"></label>
       <p class="palavra amostra">Tua palavra é lâmpada para meus pés e luz para meu caminho.</p>
       <label class="marcar"><input type="checkbox" id="simples" data-muda="simples" ${geral.simples ? html`checked` : ''}>
         <span>Novo Testamento em linguagem simples</span></label></section>
 
-    <section><h2>Aparência</h2><div class="escolha">${[['auto', 'Automática'], ['claro', 'Clara'], ['escuro', 'Escura']].map(([v, t]) => html`
+    <section class="cartao"><h2>Aparência</h2><div class="escolha">${[['auto', 'Automática'], ['claro', 'Clara'], ['escuro', 'Escura']].map(([v, t]) => html`
       <button data-acao="tema" data-tema="${v}" aria-pressed="${v === tema}">${t}</button>`)}</div></section>
 
-    ${podeInstalar() && html`<section><h2>Instalar no celular</h2>${comoInstalar()}</section>`}
+    ${podeInstalar() && html`<section class="cartao"><h2>Instalar no celular</h2>${comoInstalar()}</section>`}
 
-    <section><h2>Cópia de segurança</h2>
+    <section class="cartao"><h2>Cópia de segurança</h2>
       <p>${noClaude ? 'Suas anotações ficam na sua conta do Claude e só você as vê.'
         : 'Suas anotações ficam só neste aparelho. Guarde uma cópia: desinstalar o app apaga tudo.'}</p>
       <div class="botoes"><button data-acao="exportar">Salvar cópia</button>
         <label class="botao arquivo">Restaurar uma cópia<input type="file" id="copia" accept=".json,application/json" data-muda="restaurar"></label>
         <button class="perigo" data-acao="apagar">Apagar tudo</button></div></section>
 
-    <section><h2>Sobre os textos</h2>
+    <section class="cartao"><h2>Sobre os textos</h2>
       <p class="nota">Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença
         <a class="link" href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>.</p>
       <p class="nota">Linguagem simples: Bíblia Livre Para Todos, © 2022 Free Bible Ministry, licença

@@ -18,12 +18,13 @@ import inicio from './telas/hoje.js';
 import planos from './telas/planos.js';
 
 const TELAS = { entrada, hoje: inicio, devocional, biblia, planos, diario, ajustes };
-const MENU = [['hoje', 'casa', 'Hoje'], ['biblia', 'livro', 'Bíblia'], ['planos', 'planos', 'Planos'],
-  ['diario', 'diario', 'Diário'], ['ajustes', 'engrenagem', 'Ajustes']];
+const MENU = [['hoje', 'hoje', 'Hoje'], ['biblia', 'livro', 'Bíblia'], ['planos', 'planos', 'Planos'],
+  ['diario', 'diario', 'Diário'], ['ajustes', 'ajustes', 'Ajustes']];
 
 const raiz = document.getElementById('app');
 const folha = document.getElementById('folha');
 const caixaAviso = document.getElementById('aviso');
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
 let desenho = 0;
 
 export const app = {
@@ -37,7 +38,12 @@ export const app = {
     Object.assign(app, { tela, estado, dia: hoje() });
     caixaAviso.className = '';
     if (empilhar) try { history.pushState({ tela, estado }, ''); } catch { /* sem histórico */ }
-    if (await app.desenhar()) scrollTo(0, 0);
+    if (!await app.desenhar()) return;
+    scrollTo(0, 0);
+    // O conteúdo entra de leve; o fundo azul fica parado, para a tela não piscar.
+    if (!calmo.matches) for (const e of raiz.querySelectorAll('main > :not(.painel), .painel > *')) {
+      e.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 240, easing: 'ease-out' });
+    }
   },
   async desenhar() {
     const vez = ++desenho, tela = TELAS[app.tela];
@@ -96,7 +102,7 @@ function moldura(conteudo) {
     <main class="tela-${app.tela}">${conteudo}</main>
     <nav aria-label="Menu">${MENU.map(([tela, forma, nome]) => html`
       <button data-acao="menu" data-tela="${tela}" ${app.tela === tela ? html`aria-current="page"` : ''}>
-        <span class="peca">${icone(forma)}</span>${nome}</button>`)}</nav>`;
+        <span class="peca">${icone(app.tela === tela ? `${forma}-cheio` : forma)}</span>${nome}</button>`)}</nav>`;
 }
 
 const acoesGerais = {
