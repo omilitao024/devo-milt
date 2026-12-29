@@ -27,8 +27,8 @@ export async function instalar() {
 export default {
   cheia: true,
   desenhar({ estado }) {
-    return html`<div class="entrada"><header><img class="simbolo" src="marca/simbolo.png" alt="">
-        <span class="nome">Devo <b>milt</b></span></header>
+    return html`<div class="entrada"><header><img class="simbolo" src="marca/simbolo.svg" alt="">
+        <span class="nome">Devo Milt</span></header>
       <section>${estado.falhou ? html`<h1>Seus dados não abriram</h1>
           <p>Eles continuam guardados. Confira a internet e tente de novo.</p>
           <button class="principal" data-acao="denovo">Tentar de novo</button>`

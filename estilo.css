@@ -1,27 +1,28 @@
-/* Identidade visual da milt, a mesma do milt Finance:
-   índigo #2f0980, violeta #7c1afd, lilás #b47dfb, grafite #1e1e21 e branco #fdfdfe.
-   Outfit é a voz do app; Literata, feita para livros, é a voz do texto bíblico. */
+/* Identidade visual do Devo Milt: azul royal #1e40d8 e branco, com tons do mesmo azul.
+   Saira, quadrada e em caixa alta, só escreve o nome; Outfit é a voz do app; Literata, feita para livros, é a do texto bíblico. */
+@font-face { font-family: Saira; src: url(fontes/saira.woff2) format('woff2'); font-weight: 800; font-display: block; }
 @font-face { font-family: Outfit; src: url(fontes/outfit.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
 @font-face { font-family: Literata; src: url(fontes/literata.woff2) format('woff2'); font-weight: 200 900; font-display: swap; }
 
 :root {
   color-scheme: light dark;
-  --fundo: light-dark(#fdfdfe, #07030f); --camada: light-dark(#f4f0fe, #150d2b); --linha: light-dark(#e4dbf7, #2c2050);
-  --texto: light-dark(#1e1e21, #fdfdfe); --suave: light-dark(#5f5870, #b3a8cc); --acao: light-dark(#6315e0, #c79bfd);
-  --ruim: light-dark(#c0143c, #ff8ba0); --marca: light-dark(#e3d0ff, #43207f); --vazio: light-dark(#cdbfea, #5b4a85);
-  --peca: linear-gradient(160deg, #171134, #0e0a22);
-  --peca-ativa: linear-gradient(160deg, #5f17ef, #31088f);
-  --barra: linear-gradient(#c56dfc, #8f3dfb 50%, #5312e6);
+  --fundo: light-dark(#fff, #0a1130); --camada: light-dark(#eef2ff, #141e4a); --linha: light-dark(#d5ddfa, #26336e);
+  --texto: light-dark(#101c4f, #fff); --suave: light-dark(#55608f, #aab6e6); --acao: light-dark(#1e40d8, #a3b8ff);
+  --ruim: light-dark(#c0143c, #ff8ba0); --marca: light-dark(#d6e0ff, #2a42a0); --vazio: light-dark(#b9c6f5, #4a5ba6);
+  --peca: light-dark(#e3eaff, #1a265c); --na-peca: light-dark(#1e40d8, #cdd8ff);
+  --cheio: light-dark(#1e40d8, #3d62f5); --no-cheio: #fff; --destaque: light-dark(#6f8bf5, #a3b8ff);
   --letra: 19px;
 }
 :root[data-theme=light] { color-scheme: light; }
 :root[data-theme=dark] { color-scheme: dark; }
 :root[data-tema=claro] { color-scheme: light; }
-/* O topo, o painel do dia, a entrada e o fim do devocional são escuros nos dois modos. */
-:root[data-tema=escuro], .topo, .painel, .entrada, .sessao.fim { color-scheme: dark; }
+:root[data-tema=escuro] { color-scheme: dark; }
+/* O topo, o painel do dia, a entrada e o fim do devocional são azul royal nos dois modos. */
+.topo, .painel, .entrada, .sessao.fim { color-scheme: dark; --fundo: #1e40d8; --camada: #1735b8; --linha: #5674ee; --texto: #fff; --suave: #dbe3ff;
+  --acao: #fff; --vazio: #7f98f5; --peca: #1735b8; --na-peca: #fff; --cheio: #fff; --no-cheio: #1e40d8; --destaque: #fff; }
 
 * { box-sizing: border-box; margin: 0; }
-html { background: #07030f; -webkit-text-size-adjust: 100%; }
+html { background: #1e40d8; -webkit-text-size-adjust: 100%; }
 body { min-height: 100dvh; background: var(--fundo); color: var(--texto); font: 400 1rem/1.45 Outfit, system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
 h1 { font-size: 1.625rem; font-weight: 600; line-height: 1.15; text-wrap: balance; }
@@ -37,8 +38,7 @@ small { font-size: .875rem; color: var(--suave); }
 .topo { display: flex; align-items: center; gap: 10px; color: var(--texto); background: var(--fundo);
   padding: calc(env(safe-area-inset-top) + 14px) max(16px, 50vw - 264px) 10px; }
 .simbolo { display: block; height: 30px; }
-.nome { font-size: 1.375rem; font-weight: 300; line-height: 1; letter-spacing: -.01em; }
-.nome b { font-weight: 700; }
+.nome { font: 800 1.375rem/1 Saira, Outfit, sans-serif; text-transform: uppercase; }
 #app > main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 560px; margin: auto;
   padding: 20px 16px calc(env(safe-area-inset-bottom) + 116px); }
 #app > main.tela-hoje { padding-top: 0; }
@@ -48,15 +48,15 @@ nav { position: fixed; inset: auto 0 -2px; display: flex; justify-content: cente
 nav button { flex: 1; max-width: 110px; display: grid; justify-items: center; gap: 3px; min-height: 0; padding: 0; border: 0;
   background: none; color: var(--suave); font-size: .8125rem; font-weight: 400; }
 nav [aria-current] { color: var(--texto); font-weight: 600; }
-.peca { display: grid; place-items: center; width: 44px; height: 40px; border-radius: 13px; background: var(--peca); color: #dcd6f0; }
-[aria-current] .peca { background: var(--peca-ativa); color: #fdfdfe; }
+.peca { display: grid; place-items: center; width: 44px; height: 40px; border-radius: 13px; background: var(--peca); color: var(--na-peca); }
+[aria-current] .peca { background: var(--cheio); color: var(--no-cheio); }
 .icone { width: 24px; height: 24px; background: currentColor; -webkit-mask: var(--forma) center / contain no-repeat;
   mask: var(--forma) center / contain no-repeat; }
 
 /* --- Botões e campos --- */
 button, .botao, .principal { display: block; min-height: 46px; padding: 10px 18px; border: 1px solid var(--linha); border-radius: 14px;
   background: var(--camada); color: var(--texto); font: inherit; font-weight: 500; text-align: center; text-decoration: none; cursor: pointer; }
-.principal { border: 0; background: var(--peca-ativa); color: #fdfdfe; }
+.principal { border: 0; background: var(--cheio); color: var(--no-cheio); }
 .perigo { background: none; border-color: currentColor; color: var(--ruim); }
 .discreto { background: none; border-color: transparent; color: var(--acao); }
 .voltar { justify-self: start; margin: -6px 0 -10px -12px; padding: 0 12px; border: 0; background: none; color: var(--acao); }
@@ -69,14 +69,14 @@ input, textarea { width: 100%; min-width: 0; min-height: 46px; padding: 0 12px; 
   background: var(--camada); color: var(--texto); font: inherit; }
 textarea { padding: 12px 14px; line-height: 1.55; resize: vertical; field-sizing: content; min-height: 150px; }
 textarea::placeholder { color: var(--suave); opacity: 1; }
-input[type=range] { padding: 0; border: 0; background: none; accent-color: #7c1afd; }
-input[type=checkbox] { flex: none; width: 22px; height: 22px; min-height: 0; accent-color: #7c1afd; }
+input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--cheio); }
+input[type=checkbox] { flex: none; width: 22px; height: 22px; min-height: 0; accent-color: var(--cheio); }
 .marcar { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .lado { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: center; }
 .botoes { display: grid; gap: 10px; }
 .escolha { display: flex; gap: 4px; }
 .escolha button { flex: 1; padding: 4px 6px; border-radius: 12px; font-weight: 400; }
-.escolha [aria-pressed=true] { background: var(--peca-ativa); color: #fdfdfe; border-color: transparent; font-weight: 500; }
+.escolha [aria-pressed=true] { background: var(--cheio); color: var(--no-cheio); border-color: transparent; font-weight: 500; }
 ol { display: grid; gap: 8px; padding-left: 22px; }
 
 /* --- Listas --- */
@@ -88,7 +88,7 @@ ol { display: grid; gap: 8px; padding-left: 22px; }
 .lista small { font-weight: 400; }
 .lista button > span:nth-child(2) { text-align: right; color: var(--suave); }
 .medidor { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--linha); overflow: hidden; }
-.medidor i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #5f17ef, #b47dfb); }
+.medidor i { display: block; height: 100%; border-radius: 3px; background: var(--cheio); }
 .chamada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; border-radius: 20px; background: var(--camada); }
 .chamada button:not(.discreto) { background: var(--fundo); }
 .faixa { padding: 12px 14px; border-radius: 12px; background: var(--camada); text-align: center; }
@@ -96,9 +96,9 @@ ol { display: grid; gap: 8px; padding-left: 22px; }
 /* --- Quadradinhos: um por dia do plano --- */
 .quadro { display: grid; grid-template-columns: repeat(var(--colunas), 1fr); gap: 4px; }
 .quadro i, .semana i { aspect-ratio: 1; border-radius: 28%; box-shadow: inset 0 0 0 1.5px var(--vazio); }
-.quadro .feito, .semana .feito i { background: #7c1afd; box-shadow: none; }
+.quadro .feito, .semana .feito i { background: var(--cheio); box-shadow: none; }
 .quadro .hoje:not(.feito), .semana .hoje:not(.feito) i { box-shadow: inset 0 0 0 2px var(--acao); }
-.quadro .hoje.feito, .semana .hoje.feito i { background: #b47dfb; }
+.quadro .hoje.feito, .semana .hoje.feito i { background: var(--destaque); }
 
 /* --- Painel do dia --- */
 .painel { gap: 20px; margin: 0 -16px; padding: 8px 16px 28px; background: var(--fundo); color: var(--texto); }
@@ -110,16 +110,16 @@ ol { display: grid; gap: 8px; padding-left: 22px; }
 .dia > div:first-child p { color: var(--suave); }
 .caminho { display: grid; gap: 10px; }
 
-/* As três barras do logo: ler, refletir, orar */
+/* As três barras do dia: ler, refletir, orar */
 .barras { display: flex; align-items: flex-end; gap: 4px; }
 .barras button { display: grid; justify-items: center; gap: 7px; width: 54px; min-height: 0; padding: 0; border: 0; border-radius: 12px; background: none;
   color: var(--suave); font-size: .8125rem; font-weight: 400; line-height: 1.3; }
 .barra { display: grid; align-items: end; justify-items: center; width: 42px; height: 84px; padding-bottom: 10px; border-radius: 21px;
-  background: var(--peca); box-shadow: inset 0 0 0 1.5px #3a2a68; color: #dcd6f0; }
+  background: var(--peca); box-shadow: inset 0 0 0 1.5px var(--linha); color: var(--na-peca); }
 .barra .icone { width: 22px; height: 22px; }
 .barras button:nth-child(2) .barra { height: 124px; } .barras button:nth-child(3) .barra { height: 164px; }
-.barras .vez { color: var(--texto); font-weight: 500; } .barras .vez .barra { box-shadow: inset 0 0 0 2px #b47dfb; color: #fdfdfe; }
-.barras .feito .barra { background: var(--barra); box-shadow: none; color: #fdfdfe; }
+.barras .vez { color: var(--texto); font-weight: 500; } .barras .vez .barra { box-shadow: inset 0 0 0 2px #fff; }
+.barras .feito .barra { background: var(--cheio); box-shadow: none; color: var(--no-cheio); }
 
 .semana { max-width: 440px; width: 100%; list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 0; text-align: center; font-size: .8125rem; color: var(--suave); }
 .semana li { display: grid; gap: 5px; }
@@ -138,7 +138,7 @@ ol { display: grid; gap: 8px; padding-left: 22px; }
 .livros strong { font-size: 1.0625rem; }
 .capitulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 8px; }
 .capitulos button { padding: 0; aspect-ratio: 1; }
-.capitulos .feito { background: #7c1afd; border-color: transparent; color: #fdfdfe; }
+.capitulos .feito { background: var(--cheio); border-color: transparent; color: var(--no-cheio); }
 
 /* --- Devocional --- */
 .sessao { min-height: 100dvh; background: var(--fundo); color: var(--texto); }
@@ -154,8 +154,8 @@ ol { display: grid; gap: 8px; padding-left: 22px; }
 .passos button { display: grid; gap: 6px; width: 100%; min-height: 44px; padding: 8px 0 4px; border: 0; background: none; color: var(--suave);
   font-size: .8125rem; font-weight: 400; line-height: 1.2; }
 .passos i { height: 6px; border-radius: 3px; background: var(--linha); }
-.passos .feito i { background: #7c1afd; }
-.passos [aria-current] { color: var(--texto); font-weight: 600; } .passos [aria-current] i { background: #b47dfb; }
+.passos .feito i { background: var(--cheio); }
+.passos [aria-current] { color: var(--texto); font-weight: 600; } .passos [aria-current] i { background: var(--destaque); }
 .sessao.fim > main { min-height: calc(100dvh - 80px); align-content: center; }
 .amem { display: grid; justify-items: center; gap: 18px; text-align: center; }
 .amem .principal { width: 100%; max-width: 360px; margin-top: 12px; }
@@ -179,12 +179,12 @@ dialog { width: 100%; max-width: 560px; max-height: 88dvh; margin: auto auto 0; 
   border: 0; border-radius: 24px 24px 0 0; background: var(--fundo); color: var(--texto); }
 dialog[open] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; animation: subir .22s ease-out; }
 @keyframes subir { from { transform: translateY(40%); } }
-dialog::backdrop { background: rgb(7 3 15 / .7); }
+dialog::backdrop { background: rgb(10 17 48 / .7); }
 dialog header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding-top: 12px;
   background: var(--fundo); }
 .fechar { flex: none; width: 46px; padding: 0; border: 0; background: none; font-size: 1.75rem; font-weight: 300; line-height: 1; }
 #aviso { position: fixed; z-index: 2; inset: calc(env(safe-area-inset-top) + 10px) 16px auto; max-width: 528px; margin: auto; padding: 12px 16px;
-  border-radius: 14px; background: #2f0980; color: #fdfdfe; text-align: center; opacity: 0; visibility: hidden; transition: opacity .2s; }
+  border-radius: 14px; background: #101c4f; color: #fff; text-align: center; opacity: 0; visibility: hidden; transition: opacity .2s; }
 #aviso.visivel { opacity: 1; visibility: visible; }
 #aviso.erro { background: #8f0f2d; }
 

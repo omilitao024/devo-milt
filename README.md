@@ -26,7 +26,7 @@ Guarde uma cópia em **Ajustes > Salvar cópia**: desinstalar o app apaga tudo.
 ```
 index.html, estilo.css      página e aparência
 manifest.webmanifest, sw.js instalação e uso sem internet
-marca/, fontes/             símbolo, ícones e fontes (Outfit e Literata, licença OFL)
+marca/, fontes/             símbolo, ícones e fontes (Saira no nome, Outfit e Literata; licença OFL)
 biblia/livre, biblia/simples   um arquivo por livro
 js/devocionais.js           os 30 devocionais, fáceis de editar
 js/planos.js                os planos de leitura e o andamento

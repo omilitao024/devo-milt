@@ -91,8 +91,8 @@ export const app = {
 };
 
 function moldura(conteudo) {
-  return html`<header class="topo"><img class="simbolo" src="marca/simbolo.png" alt="">
-      <span class="nome">Devo <b>milt</b></span></header>
+  return html`<header class="topo"><img class="simbolo" src="marca/simbolo.svg" alt="">
+      <span class="nome">Devo Milt</span></header>
     <main class="tela-${app.tela}">${conteudo}</main>
     <nav aria-label="Menu">${MENU.map(([tela, forma, nome]) => html`
       <button data-acao="menu" data-tela="${tela}" ${app.tela === tela ? html`aria-current="page"` : ''}>
