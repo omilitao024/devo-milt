@@ -1,36 +1,37 @@
-// Os planos de leitura: em qual estou, quanto falta e qual vem depois.
+// Os planos de leitura: em qual estou, quanto já andei e qual vem depois.
 import { app } from '../app.js';
-import { minutos } from '../biblia.js';
 import { html } from '../html.js';
-import { diaAtual, leituras, lidos, PLANOS, plano } from '../planos.js';
+import { medidor } from '../partes.js';
+import { diaAtual, diaDoPlano, lidos, PLANOS, plano, tempoMedio } from '../planos.js';
 import { caminho } from './hoje.js';
 
-// Os 30 dias têm textos curtos, mas incluem a reflexão escrita.
-const media = id => {
-  if (id === 'trinta') return 10;
-  const d = leituras(id); return Math.round(d.reduce((s, r) => s + minutos(r), 0) / d.length);
-};
+const quantosLidos = id => lidos(app.dados, id).filter(Boolean).length;
+const medida = p => `${p.dias} dias, cerca de ${tempoMedio(p.id)} min por dia`;
+const andamento = (p, n) => n === p.dias ? 'Concluído' : `${n} de ${p.dias} dias lidos`;
 
 export default {
   desenhar({ dados, dia }) {
-    const atual = plano(dados.geral.plano), feitos = lidos(dados, atual.id).filter(Boolean).length;
-    return html`<section><h1>Planos</h1>
-      <div class="chamada"><h2>${atual.nome}</h2><p>${atual.sobre}</p>
-        ${caminho(dados, atual.id, diaAtual(dados, atual.id, dia))}
-        <p class="nota">${feitos} de ${atual.dias} dias lidos.</p>
-        ${feitos > 0 && html`<button class="discreto" data-acao="recomecar">Recomeçar este plano</button>`}</div></section>
+    const atual = plano(dados.geral.plano), feitos = quantosLidos(atual.id), n = diaAtual(dados, atual.id, dia);
+    return html`<h1>Planos</h1>
+    <section class="chamada"><div><p class="objetivo">${atual.objetivo}</p><h2>${atual.nome}</h2></div>
+      <p>${atual.sobre}</p><p class="nota">${medida(atual)}</p>
+      ${caminho(dados, atual.id, n)}
+      <p class="nota">${andamento(atual, feitos)}${n !== null && html`. ${feitos ? 'Você está em' : 'Começa por'} ${diaDoPlano(atual.id, n).titulo}.`}</p>
+      ${n !== null && html`<button class="principal" data-acao="menu" data-tela="hoje">${feitos ? 'Continuar' : 'Começar'}</button>`}
+      ${feitos > 0 && html`<button class="discreto" data-acao="recomecar">Recomeçar este plano</button>`}</section>
     <section><h2>Outros planos</h2>
       <ul class="lista">${PLANOS.filter(p => p !== atual).map(p => {
-        const n = lidos(dados, p.id).filter(Boolean).length;
-        return html`<li><button data-acao="escolher" data-id="${p.id}"><span><strong>${p.nome}</strong><small>${p.sobre}</small></span>
-          <span>${n ? `${n} de ${p.dias} dias` : `${p.dias} dias`}<small>${media(p.id)} min por dia</small></span></button></li>`;
+        const lido = quantosLidos(p.id);
+        return html`<li><button class="plano" data-acao="escolher" data-id="${p.id}"><span class="objetivo">${p.objetivo}</span><strong>${p.nome}</strong>
+          <span>${p.sobre}</span><small>${medida(p)}</small>${lido > 0 && html`${medidor(lido / p.dias)}<small>${andamento(p, lido)}</small>`}</button></li>`;
       })}</ul>
-      <p class="nota">Você pode trocar quando quiser. O andamento de cada plano fica guardado.</p></section>`;
+      <p class="nota">Troque quando quiser. Cada plano guarda o ponto em que você parou.</p></section>`;
   },
   acoes: {
     escolher({ id }) {
-      const p = plano(id), n = lidos(app.dados, id).filter(Boolean).length;
-      app.abrirFolha(p.nome, html`<p>${p.sobre}</p><p>${p.dias} dias, cerca de ${media(id)} minutos por dia.</p>
+      const p = plano(id), n = quantosLidos(id), proximo = diaAtual(app.dados, id, app.dia);
+      app.abrirFolha(p.nome, html`<p>${p.sobre}</p><p class="nota">${medida(p)}.</p>
+        ${proximo !== null && html`<p>${n ? `Você parou no dia ${proximo + 1}` : 'O primeiro dia é'}: <strong>${diaDoPlano(id, proximo).titulo}</strong>.</p>`}
         <button class="principal" data-acao="usar" data-id="${id}">${n ? 'Continuar este plano' : 'Começar este plano'}</button>`);
     },
     async usar({ id }) {

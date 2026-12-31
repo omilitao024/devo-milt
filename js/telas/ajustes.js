@@ -3,6 +3,7 @@ import { app } from '../app.js';
 import { hoje, somarDias } from '../datas.js';
 import { apagarRegistros, apagarTudo, noClaude, salvarArquivo } from '../guarda.js';
 import { html } from '../html.js';
+import { campoLetra } from '../leitura.js';
 import { completar, dadosValidos, novosDados } from '../modelo.js';
 import { comoInstalar, instalar, podeInstalar } from './entrada.js';
 
@@ -31,32 +32,36 @@ export default {
   desenhar({ dados: { geral } }) {
     const hora = geral.lembrete ?? '07:00', tema = window.tema.ler();
     return html`<h1>Ajustes</h1>
-    <section class="cartao"><h2>Lembrete diário</h2>
-      <p>O aviso vem do calendário do seu celular, todo dia na hora que você escolher.</p>
-      <label>Horário<input type="time" id="hora" value="${hora}" data-muda="hora" required></label>
-      <div class="botoes"><a class="principal" href="${linkGoogle(hora)}" target="_blank" rel="noopener" data-acao="lembrou">Adicionar ao Google Agenda</a>
-        <button data-acao="calendario">Usar outro calendário (iPhone, Outlook)</button></div>
-      <p class="nota">Se mudar o horário, apague o lembrete antigo no calendário.</p></section>
-
-    <section class="cartao"><h2>Leitura</h2>
-      <label>Tamanho da letra<input type="range" id="letra" min="16" max="28" step="1" value="${geral.letra}" data-digita="letra" data-muda="gravarLetra"></label>
+    <section><h2>Leitura</h2>${campoLetra(geral.letra)}
       <p class="palavra amostra">Tua palavra é lâmpada para meus pés e luz para meu caminho.</p>
       <label class="marcar"><input type="checkbox" id="simples" data-muda="simples" ${geral.simples ? html`checked` : ''}>
-        <span>Novo Testamento em linguagem simples</span></label></section>
+        <span>Novo Testamento em linguagem simples</span></label>
+      <label class="marcar"><input type="checkbox" id="silencio" data-muda="silencio" ${geral.silencio ? html`checked` : ''}>
+        <span>Momento de silêncio antes da leitura</span></label></section>
 
-    <section class="cartao"><h2>Aparência</h2><div class="escolha">${[['auto', 'Automática'], ['claro', 'Clara'], ['escuro', 'Escura']].map(([v, t]) => html`
-      <button data-acao="tema" data-tema="${v}" aria-pressed="${v === tema}">${t}</button>`)}</div></section>
+    <section><h2>Aparência</h2><div class="escolha">${[['auto', 'Automática'], ['claro', 'Clara'], ['escuro', 'Escura']].map(([v, t]) => html`
+      <button data-acao="tema" data-tema="${v}" aria-pressed="${v === tema}">${t}</button>`)}</div>
+      <p class="nota">Automática acompanha o modo claro ou escuro do aparelho.</p></section>
 
-    ${podeInstalar() && html`<section class="cartao"><h2>Instalar no celular</h2>${comoInstalar()}</section>`}
+    <section><h2>Lembrete diário</h2>
+      <p>O aviso vem do calendário do seu celular, todo dia na hora que você escolher. O app sozinho não envia notificações.</p>
+      <label>Horário<input type="time" id="hora" value="${hora}" data-muda="hora" required></label>
+      <div class="botoes"><a class="principal" href="${linkGoogle(hora)}" target="_blank" rel="noopener" data-acao="lembrou">Adicionar ao Google Agenda</a>
+        <button data-acao="calendario">Usar outro calendário</button></div>
+      <p class="nota">Outro calendário serve para iPhone e Outlook. Se mudar o horário, apague o lembrete antigo.</p></section>
 
-    <section class="cartao"><h2>Cópia de segurança</h2>
-      <p>${noClaude ? 'Suas anotações ficam na sua conta do Claude e só você as vê.'
-        : 'Suas anotações ficam só neste aparelho. Guarde uma cópia: desinstalar o app apaga tudo.'}</p>
+    ${podeInstalar() && html`<section><h2>Instalar no celular</h2>${comoInstalar()}</section>`}
+
+    <section><h2>Seus dados</h2>
+      ${noClaude ? html`<p>O que você escreve fica na área particular da sua conta do Claude e aparece em todo aparelho em que você entrar nela.</p>`
+        : html`<p>O que você escreve fica só neste aparelho. Não há cadastro, e nada do seu diário é enviado pela internet.</p>
+          <p>Desinstalar o app ou limpar os dados do navegador apaga tudo, então guarde uma cópia de vez em quando.</p>`}
       <div class="botoes"><button data-acao="exportar">Salvar cópia</button>
         <label class="botao arquivo">Restaurar uma cópia<input type="file" id="copia" accept=".json,application/json" data-muda="restaurar"></label>
-        <button class="perigo" data-acao="apagar">Apagar tudo</button></div></section>
+        <button class="perigo" data-acao="apagar">Apagar tudo</button></div>
+      <p class="nota">A cópia não tem senha. Guarde em um lugar seu.</p></section>
 
-    <section class="cartao"><h2>Sobre os textos</h2>
+    <section><h2>Sobre os textos</h2>
       <p class="nota">Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença
         <a class="link" href="https://creativecommons.org/licenses/by/3.0/br/" target="_blank" rel="noopener">CC BY 3.0 BR</a>.</p>
       <p class="nota">Linguagem simples: Bíblia Livre Para Todos, © 2022 Free Bible Ministry, licença
@@ -80,21 +85,21 @@ export default {
       if (await salvarArquivo(`devo-milt-${hoje()}.json`, JSON.stringify(app.dados), 'application/json')) app.avisar('Cópia pronta');
     },
     apagar: () => app.confirmar('Apagar tudo?', 'Anotações, orações, versículos marcados e andamento dos planos serão apagados. Não dá para desfazer.',
-      'Apagar tudo', async () => { 
+      'Apagar tudo', async () => {
         await apagarTudo(app.dados);
         app.fecharFolha();
         app.dados = novosDados();
-        await app.ir('entrada', { seguir: true });
-       }),
+        app.pendentes.clear();
+        await app.ir('entrada');
+      }),
   },
   mudancas: {
     async hora(campo) {
       if (!campo.value) return;
       document.querySelector('a.principal').href = linkGoogle(campo.value);
     },
-    letra(campo) { app.dados.geral.letra = +campo.value; document.documentElement.style.setProperty('--letra', `${campo.value}px`); },
-    gravarLetra: () => app.salvar('geral'),
     async simples(campo) { app.dados.geral.simples = campo.checked; await app.salvar('geral'); },
+    async silencio(campo) { app.dados.geral.silencio = campo.checked; await app.salvar('geral'); },
     async restaurar(campo) {
       let lido = null;
       try { lido = JSON.parse(await campo.files[0].text()); } catch { /* tratado abaixo */ }

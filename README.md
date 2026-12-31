@@ -1,7 +1,6 @@
 # Devo Milt
 
-Devocional diário para o celular, irmão do milt Finance: uma passagem para ler, uma pergunta para refletir
-e uma oração. Instala na tela inicial, funciona sem internet e não tem mensalidade.
+**Um encontro diário com a Palavra.** Dez minutos por dia para ler uma passagem, refletir, escrever e orar. Instala na tela inicial, funciona sem internet e não tem mensalidade.
 
 ## Colocar no celular
 
@@ -18,6 +17,8 @@ Guarde uma cópia em **Ajustes > Salvar cópia**: desinstalar o app apaga tudo.
 
 - **O plano espera por você.** Ele anda quando você lê, e não pelo calendário. Quem falta um dia continua de onde parou.
 - **Dias seguidos** contam qualquer leitura: a do plano ou um capítulo marcado como lido na aba Bíblia.
+- **Momento de silêncio:** uma pausa opcional antes da leitura, uma vez por dia. Dá para pular ou desligar em Ajustes.
+- **Seu caminho:** calendário dos dias lidos, planos e versículos marcados. Mostra o que foi feito, nunca o que faltou.
 - **Lembrete:** um site não consegue tocar um alarme sozinho, então o app cria um evento diário no calendário do celular.
 - **Planos:** Primeiros 30 dias, Evangelhos (45), Salmos e Provérbios (60), Novo Testamento (90) e Bíblia em um ano (365).
 
@@ -26,24 +27,28 @@ Guarde uma cópia em **Ajustes > Salvar cópia**: desinstalar o app apaga tudo.
 ```
 index.html, estilo.css      página e aparência
 manifest.webmanifest, sw.js instalação e uso sem internet
-marca/, fontes/             símbolo, ícones (Phosphor, licença MIT) e fontes (Onest e Literata, licença OFL)
+marca/, fontes/             símbolo, ícones (Phosphor, licença MIT) e fontes (Outfit e Literata, licença OFL)
 biblia/livre, biblia/simples   um arquivo por livro
 js/devocionais.js           os 30 devocionais, fáceis de editar
 js/planos.js                os planos de leitura e o andamento
 js/guarda.js                gravação dos dados
+js/leitura.js               escolher, marcar, copiar e compartilhar versículos
 js/telas/                   uma tela por arquivo
 testes/                     testes automáticos (npm test, precisa do Node 22)
 ```
 
 Para mexer: `python3 -m http.server 8000` e abra http://localhost:8000. Depois de publicar uma mudança, abra o app
-duas vezes: a primeira baixa a versão nova, a segunda usa. Arquivo novo entra na lista do `sw.js`.
+duas vezes: a primeira baixa a versão nova, a segunda usa. Arquivo novo entra na lista do `sw.js` (o teste avisa se faltar). A chave `devo-milt`
+em `js/guarda.js` guarda os dados de quem já usa: não mude.
 
 ## Identidade visual
 
-O símbolo é um "m" que também é uma Bíblia aberta, com uma fita marcando a página. Dele vêm as formas do app: o arco dos
-três passos, a curva das páginas onde o azul termina e a fita dourada, que só aparece onde a pessoa parou ou no que guardou.
-As cores ficam em variáveis no começo de `estilo.css`: `--azul-royal`, `--azul-profundo`, `--azul-suave`, `--branco`,
-`--off-white` e `--dourado`.
+A marca é um D com uma página aberta e uma estrela. Dela vêm as regras do app: o **D azul royal** guarda a leitura do dia;
+a **estrela champanhe** mostra onde a pessoa está ou o que ela guardou, e não enfeita mais nada; as **páginas abertas**
+aparecem no pé das telas de pausa. O resto é branco, espaço e linhas finas.
+
+O sistema inteiro fica em variáveis no começo de `estilo.css`: paleta, papéis de cor (claro e escuro), letras, espaços,
+cantos, sombra e tempo. Para trocar uma cor, comece por lá.
 
 ## Textos bíblicos
 

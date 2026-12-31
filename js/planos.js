@@ -1,6 +1,6 @@
 // Os planos de leitura. O plano anda conforme você lê, e não conforme o calendário:
 // quem falta um dia continua de onde parou, sem ficar "atrasado".
-import { mostrarLeitura } from './biblia.js';
+import { minutos, mostrarLeitura } from './biblia.js';
 import { ORACOES, PERGUNTAS, TRINTA } from './devocionais.js';
 import { LIVROS } from './livros.js';
 
@@ -28,23 +28,23 @@ export function repartir(caps, dias) {
 const lados = (a, b) => a.map((dia, i) => [...dia, ...b[i]]);
 
 export const PLANOS = [
-  { id: 'trinta', nome: 'Primeiros 30 dias', dias: 30,
+  { id: 'trinta', objetivo: 'Criar o hábito', nome: 'Primeiros 30 dias', dias: 30,
     sobre: 'Uma passagem curta por dia, com reflexão, pergunta e oração. O melhor começo.',
     montar: () => TRINTA.map(d => [d.ler]) },
-  { id: 'evangelhos', nome: 'Os quatro Evangelhos', dias: 45,
+  { id: 'evangelhos', objetivo: 'Conhecer Jesus de perto', nome: 'Os quatro Evangelhos', dias: 45,
     sobre: 'A vida de Jesus contada por Mateus, Marcos, Lucas e João.',
     montar: () => repartir(capitulos(['MAT', 'MRK', 'LUK', 'JHN']), 45) },
-  { id: 'salmos', nome: 'Salmos e Provérbios', dias: 60,
+  { id: 'salmos', objetivo: 'Aprender a orar', nome: 'Salmos e Provérbios', dias: 60,
     sobre: 'Salmos para orar todo dia e, dia sim, dia não, um capítulo de Provérbios.',
     montar: () => { // 31 capítulos de Provérbios: um dia sim, um dia não
       const pro = capitulos(['PRO']);
       return repartir(capitulos(['PSA']), 60).map((dia, i) => [...dia,
         ...pro.slice(Math.floor(i * 31 / 60), Math.floor((i + 1) * 31 / 60)).map(c => c.ref)]);
     } },
-  { id: 'novo', nome: 'Novo Testamento', dias: 90,
+  { id: 'novo', objetivo: 'Ver a igreja nascer', nome: 'Novo Testamento', dias: 90,
     sobre: 'De Mateus a Apocalipse, em uns três capítulos por dia.',
     montar: () => repartir(capitulos(NT), 90) },
-  { id: 'ano', nome: 'A Bíblia em um ano', dias: 365,
+  { id: 'ano', objetivo: 'Ler a Bíblia inteira', nome: 'A Bíblia em um ano', dias: 365,
     sobre: 'Todo dia, um trecho do Antigo Testamento e outro do Novo Testamento ou dos Salmos.',
     montar: () => lados(repartir(capitulos(AT.filter(c => c !== 'PSA')), 365), repartir(capitulos([...NT, 'PSA']), 365)) },
 ];
@@ -83,3 +83,16 @@ export function diaAtual(dados, id, hoje, adiantar = false) {
   return proximo < 0 ? null : proximo;
 }
 
+/** Quantas vezes o plano foi lido até o fim, contando as voltas anteriores. */
+export function concluidos(dados, id) {
+  const { dias } = plano(id), porVolta = {};
+  for (const [chave, r] of Object.entries(dados.registros)) {
+    const [de, volta] = chave.split('-');
+    if (de === id && r.leu) porVolta[volta] = (porVolta[volta] ?? 0) + 1;
+  }
+  return Object.values(porVolta).filter(n => n >= dias).length;
+}
+
+// Os 30 dias têm textos curtos, mas incluem a reflexão escrita.
+export const tempoMedio = id => id === 'trinta' ? 10
+  : Math.round(leituras(id).reduce((s, r) => s + minutos(r), 0) / plano(id).dias);

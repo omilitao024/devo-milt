@@ -3,7 +3,7 @@
 //   registros: um por dia de plano, com o que você escreveu
 export const novosDados = () => ({
   geral: { versao: 1, comecou: null, plano: 'trinta', voltas: {}, marcados: {}, capitulos: {}, dias: {},
-    ultimo: { livro: 'JHN', cap: 1 }, letra: 19, simples: false, lembrete: null },
+    ultimo: { livro: 'JHN', cap: 1 }, letra: 19, simples: false, lembrete: null, silencio: true },
   registros: {},
 });
 

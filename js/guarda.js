@@ -4,6 +4,8 @@ import { completar, novosDados } from './modelo.js';
 
 const CHAVE = 'devo-milt';
 export const noClaude = typeof window !== 'undefined' && !!window.claude?.use;
+/** Onde o que a pessoa escreve fica, em palavras. */
+export const LUGAR = noClaude ? 'na sua conta do Claude' : 'neste aparelho';
 let colecao = null; // só existe na versão do Claude
 const fila = new Map(); // documento -> gravação em andamento
 
@@ -14,6 +16,10 @@ const copia = v => JSON.parse(JSON.stringify(v));
 /** Abre os dados. `aoMudar` é chamado quando outro aparelho grava algo. */
 export async function abrir(aoMudar) {
   if (!noClaude) {
+    // O app aberto em duas abas: a que ficou parada recebe o que a outra gravou, em vez de gravar por cima.
+    addEventListener('storage', e => {
+      if (e.key === CHAVE && e.newValue) aoMudar(completar(JSON.parse(e.newValue)));
+    });
     const texto = localStorage.getItem(CHAVE);
     return texto ? completar(JSON.parse(texto)) : novosDados();
   }

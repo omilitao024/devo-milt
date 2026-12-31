@@ -19,5 +19,5 @@ export const html = (partes, ...valores) =>
 /** Ícones da pasta marca/. A cor vem do texto em volta. */
 export const icone = nome => html`<i class="icone" style="--forma:url(marca/${nome}.svg)" aria-hidden="true"></i>`;
 
-/** Impede que '1-2' quebre no fim da linha. */
-export const junto = texto => texto.replace(/(\d)-(\d)/g, '$1\u2060-\u2060$2');
+/** Impede que '1-2', '3 João' ou 'João 3' quebrem no fim da linha. */
+export const junto = texto => texto.replace(/(\d)-(\d)/g, '$1\u2060-\u2060$2').replace(/(?<=\d) (?=[A-Z])| (?=\d)/g, '\u00a0');
